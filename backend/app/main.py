@@ -2,13 +2,22 @@ from fastapi import FastAPI
 
 app = FastAPI(
     title="ViroAssist API",
+    description="AI-powered Clinical Decision Support System for Transparent Viral Disease Reasoning",
     version="1.0.0"
 )
 
+
 @app.get("/")
-def root():
-    return {"message": "Welcome to ViroAssist"}
+async def root():
+    return {
+        "project": "ViroAssist",
+        "status": "running",
+        "version": "1.0.0"
+    }
+
 
 @app.get("/health")
-def health():
-    return {"status": "healthy"}
+async def health():
+    return {
+        "status": "healthy"
+    }
