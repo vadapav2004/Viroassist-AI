@@ -35,38 +35,55 @@ The system is designed around the following principles:
 
 # High-Level Architecture
 
-```
-                    Doctor
-                       │
-                       ▼
-              Upload Clinical Reports
-                       │
-                       ▼
-                 FastAPI Backend
-                       │
-     ┌─────────────────┼──────────────────┐
-     │                 │                  │
-     ▼                 ▼                  ▼
-Document Parser   Session Manager   API Layer
-     │
-     ▼
-Clinical Entity Extraction
-     │
-     ▼
-Retrieval Engine (RAG)
-     │
- ┌───┴───────────────┐
- ▼                   ▼
-Vector Database   Medical Knowledge Base
-     │
-     ▼
-Clinical Reasoning Engine
-     │
-     ▼
-Transparent Clinical Report
-     │
-     ▼
-React Dashboard
+```                        Doctor
+                           │
+                           ▼
+                  Upload Medical Report
+                           │
+                           ▼
+                  FastAPI Backend (API)
+                           │
+            ┌──────────────┴──────────────┐
+            ▼                             ▼
+      Upload Service                Validation
+            │
+            ▼
+     Store PDF (uploads/)
+            │
+            ▼
+      PDF Parser (PyMuPDF)
+            │
+            ▼
+      Extract Raw Clinical Text
+            │
+            ▼
+     Cleaning & Normalization
+            │
+            ▼
+      Chunking Service
+            │
+            ▼
+     Embedding Model
+            │
+            ▼
+      ChromaDB (Vector Database)
+            │
+            ▼
+    Semantic Retrieval (RAG)
+            │
+            ▼
+      LLM Orchestrator
+     (Gemini / Groq / OpenAI)
+            │
+            ▼
+   Clinical Reasoning Engine
+            │
+            ▼
+     Structured Medical Report
+            │
+            ▼
+            Doctor
+
 ```
 
 ---
