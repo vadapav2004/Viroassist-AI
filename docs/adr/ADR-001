@@ -1,0 +1,148 @@
+# ADR-001: Use Retrieval-Augmented Generation (RAG) Instead of Fine-Tuning
+
+**Status:** Accepted
+
+**Date:** 06 August 2026
+
+**Decision Makers:** ViroAssist Engineering Team
+
+---
+
+# Context
+
+ViroAssist is a Clinical Decision Support System (CDSS) that assists healthcare professionals by analyzing clinical documents and providing transparent, evidence-based reasoning for viral disease cases.
+
+A key architectural decision was determining how the AI should acquire and use medical knowledge.
+
+The following approaches were considered:
+
+1. Train a custom medical Large Language Model (LLM).
+2. Fine-tune an existing open-weight LLM on medical datasets.
+3. Use a foundation LLM with Retrieval-Augmented Generation (RAG).
+
+The solution needed to meet the following requirements:
+
+- Produce evidence-grounded responses.
+- Stay current with evolving medical guidelines.
+- Minimize hallucinations.
+- Be feasible within hackathon constraints.
+- Support future expansion to additional medical specialties.
+
+---
+
+# Decision
+
+ViroAssist will use **Retrieval-Augmented Generation (RAG)** with a foundation language model instead of training or fine-tuning a custom medical model.
+
+The system retrieves relevant medical context from a curated knowledge base at inference time and supplies this information to the LLM to generate explainable clinical reasoning.
+
+---
+
+# Alternatives Considered
+
+## Option A — Train a Custom Medical LLM
+
+### Advantages
+
+- Full control over the model.
+- Can specialize deeply in a medical domain.
+- No dependency on external providers.
+
+### Disadvantages
+
+- Requires very large, high-quality medical datasets.
+- Extremely high computational cost.
+- Long training and evaluation cycles.
+- Continuous retraining required as guidelines change.
+- Not feasible within hackathon scope.
+
+---
+
+## Option B — Fine-Tune an Existing Open-Weight Model
+
+### Advantages
+
+- Lower cost than training from scratch.
+- Better domain adaptation than a general-purpose model.
+
+### Disadvantages
+
+- Still requires carefully curated medical datasets.
+- Fine-tuned knowledge becomes outdated as clinical guidance evolves.
+- Higher infrastructure and maintenance complexity.
+- Requires extensive validation before real-world use.
+
+---
+
+## Option C — Retrieval-Augmented Generation (Selected)
+
+### Advantages
+
+- Uses current medical knowledge at inference time.
+- Easier to update by replacing or expanding the knowledge base.
+- Reduces hallucinations by grounding responses in retrieved evidence.
+- Supports transparent reasoning with citations.
+- Fits the project's modular architecture.
+
+### Disadvantages
+
+- Quality depends on retrieval accuracy.
+- Requires a well-maintained vector database and knowledge base.
+
+---
+
+# Rationale
+
+Retrieval-Augmented Generation provides the best balance between technical capability, explainability, maintainability, and development effort.
+
+Rather than storing all medical knowledge inside model parameters, ViroAssist retrieves relevant information from trusted medical sources and combines it with the reasoning capabilities of a foundation LLM.
+
+This approach aligns with the project's core principles:
+
+- Evidence-first reasoning.
+- Transparent clinical support.
+- Modular architecture.
+- Long-term maintainability.
+
+---
+
+# Consequences
+
+## Positive
+
+- Medical knowledge can be updated without retraining the model.
+- Lower infrastructure requirements.
+- Faster development.
+- Easier to support multiple medical specialties.
+- Better explainability through evidence retrieval.
+- Reduced hallucination risk compared to using an LLM alone.
+
+## Negative
+
+- Additional system complexity due to retrieval infrastructure.
+- Retrieval quality directly affects response quality.
+- Requires continuous maintenance of the knowledge base.
+
+---
+
+# Future Considerations
+
+Future improvements may include:
+
+- Hybrid retrieval using semantic and keyword search.
+- Query rewriting for improved retrieval quality.
+- Retrieval reranking models.
+- Domain-specific embedding models.
+- Expansion to additional medical specialties using separate knowledge bases.
+
+The decision may be revisited if advances in medical foundation models or fine-tuning techniques provide significant advantages while maintaining transparency and practical deployment.
+
+---
+
+# References
+
+- Lewis et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.*
+- Google Gemini Documentation
+- ChromaDB Documentation
+- World Health Organization (WHO)
+- Centers for Disease Control and Prevention (CDC)
