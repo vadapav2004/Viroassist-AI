@@ -7,3 +7,4 @@ class UploadResponse(BaseModel):
     file_size: int
     content_type: str
     message: str
+    extracted_characters: int

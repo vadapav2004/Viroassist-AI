@@ -17,7 +17,10 @@ async def upload_pdf(file: UploadFile = File(...)):
 
     result = await save_upload(file)
 
+    extracted_text = result.pop("extracted_text")
+
     return {
         **result,
-        "message": "File uploaded successfully."
+        "message": "File uploaded successfully.",
+        "extracted_characters": len(extracted_text),
     }

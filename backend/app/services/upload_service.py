@@ -3,8 +3,10 @@ from pathlib import Path
 
 from fastapi import UploadFile
 
-UPLOAD_DIR = Path("uploads")
-UPLOAD_DIR.mkdir(exist_ok=True)
+from app.parsers.pdf_parser import extract_text
+
+UPLOAD_DIR = Path("uploads/incoming")
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 async def save_upload(file: UploadFile):
@@ -19,9 +21,12 @@ async def save_upload(file: UploadFile):
 
     file_path.write_bytes(contents)
 
+    extracted_text = extract_text(str(file_path))
+
     return {
         "document_id": document_id,
         "filename": file.filename,
         "file_size": len(contents),
         "content_type": file.content_type,
+        "extracted_text": extracted_text,
     }
