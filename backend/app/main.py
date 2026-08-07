@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.api.routes.reasoning import router as reasoning_router
 from app.api.routes.upload import router as upload_router
 from app.core.logging import setup_logging
 from app.core.settings import settings
@@ -17,7 +18,7 @@ app.include_router(
     upload_router,
     prefix=settings.API_PREFIX,
 )
-
+app.include_router(reasoning_router)
 
 @app.on_event("startup")
 async def startup():
