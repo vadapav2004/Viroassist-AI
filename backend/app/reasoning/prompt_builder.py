@@ -22,17 +22,21 @@ Retrieved Context:
 Doctor's Question:
 {question}
 
-Respond using this exact structure.
+Return ONLY valid JSON.
 
-Summary
+Use exactly this structure:
 
-Evidence
+{{
+  "summary": "string",
+  "evidence": ["string"],
+  "possible_interpretation": "string",
+  "recommended_next_steps": ["string"],
+  "limitations": ["string"]
+}}
 
-Possible Interpretation
-
-Recommended Next Steps
-
-Limitations
+Do not include markdown.
+Do not include ```json.
+Do not include any text outside the JSON object.
 """
 
     return prompt.strip()
