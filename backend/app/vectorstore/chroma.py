@@ -10,15 +10,18 @@ collection = client.get_or_create_collection(
 def store_document(
     document_id: str,
     chunks: list[str],
-    embeddings: list[list[float]],
+    embeddings: list[list[float]]
 ):
+    """
+    Store document chunks and embeddings.
+    """
 
     ids = [
         f"{document_id}_{i}"
         for i in range(len(chunks))
     ]
 
-    metadata = [
+    metadatas = [
         {
             "document_id": document_id,
             "chunk": i,
@@ -30,5 +33,5 @@ def store_document(
         ids=ids,
         documents=chunks,
         embeddings=embeddings,
-        metadatas=metadata,
+        metadatas=metadatas,
     )

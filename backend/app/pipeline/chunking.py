@@ -1,4 +1,4 @@
-from app.pipeline.cleaning import clean_test
+from app.pipeline.cleaning import clean_text
 from typing import List
 
 
